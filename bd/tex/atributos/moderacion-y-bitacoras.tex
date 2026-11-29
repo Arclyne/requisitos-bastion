@@ -66,7 +66,7 @@ Moderación y bitácoras
 \begin{tablaatributos}
 \texttt{id\_\allowbreak{}bitacora} & \texttt{BIGINT}, identidad & No & PK & Identificador del registro. \\ \hline
 \texttt{id\_\allowbreak{}usuario} & \texttt{INT} & Sí & FK & Cuenta, si se identificó; nula en intentos contra cuentas inexistentes. \\ \hline
-\texttt{identificador\_\allowbreak{}capturado} & \texttt{NVARCHAR(254)} & Sí &  & Nickname o correo tecleado; único rastro de un intento contra una cuenta inexistente (\mbox{DES-22} \mbox{RN-06}). \\ \hline
+\texttt{identificador\_\allowbreak{}capturado} & \texttt{NVARCHAR(254)} & Sí &  & Nombre de usuario o correo tecleado; único rastro de un intento contra una cuenta inexistente (\mbox{DES-22} \mbox{RN-06}). \\ \hline
 \texttt{resultado} & \texttt{VARCHAR(40)} & No &  & Uno de los 26 resultados de la tabla de dominios del análisis CRUD, por ejemplo \texttt{EXITO}, \texttt{CONTRASENA\_\allowbreak{}INCORRECTA} o \texttt{CUENTA\_\allowbreak{}ELIMINADA}. \\ \hline
 \texttt{direccion\_\allowbreak{}ip} & \texttt{VARCHAR(45)} & No &  & Dirección de red de origen. \\ \hline
 \texttt{fecha\_\allowbreak{}hora} & \texttt{DATETIME2(0)} & No &  & Momento del intento. Por omisión, la fecha actual. \\ \hline
