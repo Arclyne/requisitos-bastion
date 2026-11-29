@@ -86,8 +86,8 @@
     \end{cuenum}} \\
    & \cuCelda{\textbf{\mbox{EX-02}: Fallo al cerrar la partida tras aceptar}\par
     \begin{cuenum}[start=1]
-      \item El \mbox{CU-18} no logra cerrar la partida y la deja \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE} conforme a su \mbox{EX-01}.
-      \item La \textit{OfertaTablas} conserva el estado \texttt{ACEPTADA}, que es la prueba del acuerdo al reintentar el cierre.
+      \item El \mbox{CU-18} no logra cerrar la partida y reintenta el cierre conforme a su \mbox{EX-01}.
+      \item El acuerdo de tablas forma parte del resultado que el Servidor de partidas conserva para reintentar el cierre, y el SJM avisa que no se pudo cerrar la partida.
       \item Fin del caso de uso.
     \end{cuenum}} \\
    & \cuCelda{\textbf{\mbox{EX-03}: Se agota el tiempo de espera de la respuesta}\par

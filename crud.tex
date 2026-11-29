@@ -1223,7 +1223,7 @@ La partida concentra el mayor volumen de escrituras del sistema. Se registra jug
     \item El elo se calcula desde \texttt{elo\_\allowbreak{}inicial}, y el cambio se guarda en la participación (\mbox{CU-18} \mbox{RN-04}, \mbox{RN-05}).
     \item Cerrar la partida cierra todas sus participaciones, para que sus jugadores puedan entrar a otra (\mbox{CU-18} \mbox{RN-07}).
     \item Una victoria por reloj se distingue de una por llegada a meta (\mbox{CU-18} \mbox{RN-09}).
-    \item Todo el cierre, incluido el de la sala de origen, ocurre en una sola transacción; si falla, la partida queda \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE} y se reintenta (\mbox{CU-18} \mbox{RN-10}, \mbox{RN-11}).
+    \item Todo el cierre, incluido el de la sala de origen, ocurre en una sola transacción; si falla, la partida sigue en curso y el servidor reintenta el cierre con el resultado que conserva en memoria (\mbox{CU-18} \mbox{RN-10}, \mbox{RN-11}).
   \end{crudlista}}
   \crudFila{Resultado esperado}{La partida queda finalizada y cada jugador tiene su resultado. Si era clasificatoria, cada uno tiene además su cambio de elo y sus estadísticas del modo actualizadas; si nació de una sala, la sala queda cerrada y sin miembros.}
 \end{prototipocrud}
@@ -1271,7 +1271,6 @@ La partida concentra el mayor volumen de escrituras del sistema. Se registra jug
     \item La duración se calcula; no se almacena (\mbox{CU-26} \mbox{RN-02}).
     \item El cambio de elo es el guardado en la participación (\mbox{CU-26} \mbox{RN-03}).
     \item La victoria por reloj se distingue de la victoria por llegar a meta (\mbox{CU-26} \mbox{RN-05}).
-    \item Una partida pendiente de cierre aparece como tal (\mbox{CU-26} \mbox{FA-04}).
   \end{crudlista}}
   \crudFila{Resultado esperado}{Lista paginada de partidas con resultado, forma de término, duración y cambio de elo.}
 \end{prototipocrud}
@@ -2312,7 +2311,7 @@ Valores que los casos de uso y los requisitos deseables escriben en cada atribut
 \textit{BitacoraAcceso} & \texttt{resultado} & \texttt{EXITO}, \texttt{USUARIO\_\allowbreak{}INEXISTENTE}, \texttt{BLOQUEO\_\allowbreak{}VIGENTE}, \texttt{CONTRASENA\_\allowbreak{}INCORRECTA}, \texttt{CUENTA\_\allowbreak{}PENDIENTE}, \texttt{CUENTA\_\allowbreak{}SANCIONADA}, \texttt{SEGUNDO\_\allowbreak{}FACTOR\_\allowbreak{}FALLIDO}, \texttt{ABANDONADO}, \texttt{SUSPENSION\_\allowbreak{}VENCIDA}, \texttt{REGISTRO\_\allowbreak{}EXITOSO}, \texttt{REGISTRO\_\allowbreak{}RECHAZADO}, \texttt{REGISTRO\_\allowbreak{}SIN\_\allowbreak{}CORREO}, \texttt{ALTA\_\allowbreak{}INVITADO}, \texttt{CUENTA\_\allowbreak{}VERIFICADA}, \texttt{CIERRE\_\allowbreak{}VOLUNTARIO}, \texttt{CAMBIO\_\allowbreak{}CONTRASENA}, \texttt{SEGUNDO\_\allowbreak{}FACTOR\_\allowbreak{}ACTIVADO}, \texttt{SEGUNDO\_\allowbreak{}FACTOR\_\allowbreak{}DESACTIVADO}, \texttt{VINCULACION\_\allowbreak{}EXITOSA}\textdagger{}, \texttt{RECUPERACION\_\allowbreak{}SOLICITADA}\textdagger{}, \texttt{RECUPERACION\_\allowbreak{}CORREO\_\allowbreak{}INEXISTENTE}\textdagger{}, \texttt{RECUPERACION\_\allowbreak{}EXITOSA}\textdagger{}, \texttt{CIERRE\_\allowbreak{}REMOTO}\textdagger{}, \texttt{CUENTA\_\allowbreak{}ELIMINADA}\textdagger{} \\ \hline
 \textit{BitacoraModeracion} & \texttt{accion} & \texttt{SANCION\_\allowbreak{}APLICADA}, \texttt{REPORTE\_\allowbreak{}TOMADO}\textdagger{}, \texttt{REPORTE\_\allowbreak{}LIBERADO}\textdagger{}, \texttt{REPORTE\_\allowbreak{}RESUELTO}\textdagger{}, \texttt{APELACION\_\allowbreak{}RESUELTA}\textdagger{}, \texttt{ROL\_\allowbreak{}OTORGADO}\textdagger{}, \texttt{ROL\_\allowbreak{}RETIRADO}\textdagger{}, \texttt{CONSULTA\_\allowbreak{}BITACORA}\textdagger{}, \texttt{INTENTO\_\allowbreak{}SIN\_\allowbreak{}PERMISO}\textdagger{} \\ \hline
 \textit{Partida} & \texttt{tipo} & \texttt{CLASIFICATORIA}, \texttt{PRIVADA}, \texttt{IA}\textdagger{} \\ \hline
-\textit{Partida} & \texttt{estado} & \texttt{EN\_\allowbreak{}CURSO}, \texttt{FINALIZADA}, \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE} \\ \hline
+\textit{Partida} & \texttt{estado} & \texttt{EN\_\allowbreak{}CURSO}, \texttt{FINALIZADA} \\ \hline
 \textit{Partida} & \texttt{forma\_\allowbreak{}termino} & \texttt{META}, \texttt{TIEMPO\_\allowbreak{}AGOTADO}, \texttt{RENDICION}, \texttt{TABLAS}, \texttt{ABANDONO}; nulo mientras está en curso \\ \hline
 \textit{Participacion} & \texttt{resultado} & \texttt{GANADA}, \texttt{PERDIDA}, \texttt{TABLAS}; nulo mientras no termina \\ \hline
 \textit{Jugada} & \texttt{tipo} & \texttt{MOVIMIENTO}, \texttt{MURO} \\ \hline

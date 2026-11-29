@@ -200,7 +200,7 @@ CREATE TABLE dbo.Partida (
     id_partida           INT IDENTITY(1,1) NOT NULL,  -- Identificador de la partida.
     id_modo              TINYINT        NOT NULL,  -- Modo; de él salen tablero, plazas y muros, que no se repiten aquí.
     tipo                 VARCHAR(15)    NOT NULL,  -- `CLASIFICATORIA` o `PRIVADA`; la fase posterior añade `IA` (DES-09).
-    estado               VARCHAR(20)    NOT NULL DEFAULT ('EN_CURSO'),  -- `EN_CURSO`, `PENDIENTE_DE_CIERRE` o `FINALIZADA` (CU-18 RN-11).
+    estado               VARCHAR(20)    NOT NULL DEFAULT ('EN_CURSO'),  -- `EN_CURSO` o `FINALIZADA`; un cierre que falla se reintenta en memoria sin cambiar el estado (CU-18 RN-11).
     minutos_reloj        TINYINT        NOT NULL,  -- 3, 5 o 10. En la fase posterior admite nulo para la IA sin reloj (DES-09 RN-06).
     fecha_inicio         DATETIME2(0)   NOT NULL DEFAULT (SYSUTCDATETIME()),  -- Inicio. La duración se calcula y no se guarda (CU-26 RN-02).
     fecha_fin            DATETIME2(0)   NULL,  -- Cierre de la partida.
@@ -209,12 +209,11 @@ CREATE TABLE dbo.Partida (
     CONSTRAINT PK_Partida PRIMARY KEY (id_partida),
     CONSTRAINT FK_Partida_Modo FOREIGN KEY (id_modo) REFERENCES dbo.Modo (id_modo),  -- 1:N | Un modo se juega en muchas partidas; cada partida es de un modo.
     CONSTRAINT CK_Partida_tipo CHECK (tipo IN ('CLASIFICATORIA','PRIVADA')),
-    CONSTRAINT CK_Partida_estado CHECK (estado IN ('EN_CURSO','PENDIENTE_DE_CIERRE','FINALIZADA')),
+    CONSTRAINT CK_Partida_estado CHECK (estado IN ('EN_CURSO','FINALIZADA')),
     CONSTRAINT CK_Partida_forma CHECK (forma_termino IN ('META','TIEMPO_AGOTADO','RENDICION','TABLAS','ABANDONO')),
     CONSTRAINT CK_Partida_reloj CHECK (minutos_reloj IN (3, 5, 10)),
     CONSTRAINT CK_Partida_cierre CHECK (
         (estado = 'EN_CURSO' AND fecha_fin IS NULL AND forma_termino IS NULL)
-        OR (estado = 'PENDIENTE_DE_CIERRE' AND fecha_fin IS NULL AND forma_termino IS NOT NULL)
         OR (estado = 'FINALIZADA' AND fecha_fin IS NOT NULL AND forma_termino IS NOT NULL))
 );
 GO

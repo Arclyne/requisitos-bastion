@@ -20,7 +20,7 @@
       \item El Servidor de partidas verifica que el token corresponda a una \textit{Sesion} abierta. \textit{(Ver \mbox{FA-01})}
       \item El Servidor de partidas recupera del \textit{Usuario} el \texttt{nickname}, el \texttt{nivel}, la \texttt{experiencia}, el \texttt{id\_\allowbreak{}icono}, la \texttt{fecha\_\allowbreak{}registro} y el \texttt{tipo\_\allowbreak{}cuenta}. \textit{(Ver \mbox{EX-01})}
       \item El Servidor de partidas recupera el \textit{Avatar} vigente, los \textit{EnlaceRed} y, del \textit{Equipamiento}, el título y el marco equipados.
-      \item El Servidor de partidas recupera las \textit{EstadisticaModo} del \textit{Usuario} para todos los \textit{Modo}: \texttt{partidas\_\allowbreak{}jugadas}, \texttt{partidas\_\allowbreak{}ganadas}, \texttt{partidas\_\allowbreak{}perdidas}, \texttt{puntos\_\allowbreak{}elo}, \texttt{elo\_\allowbreak{}maximo}, \texttt{racha\_\allowbreak{}actual}, \texttt{mejor\_\allowbreak{}racha} y \texttt{id\_\allowbreak{}division}. \textit{(Ver \mbox{FA-07})}
+      \item El Servidor de partidas recupera las \textit{EstadisticaModo} del \textit{Usuario} para todos los \textit{Modo}: \texttt{partidas\_\allowbreak{}jugadas}, \texttt{partidas\_\allowbreak{}ganadas}, \texttt{partidas\_\allowbreak{}perdidas}, \texttt{puntos\_\allowbreak{}elo}, \texttt{elo\_\allowbreak{}maximo}, \texttt{racha\_\allowbreak{}actual}, \texttt{mejor\_\allowbreak{}racha} y \texttt{id\_\allowbreak{}division}.
       \item El Servidor de partidas recupera la \textit{Division} vigente del modo clásico 9×9 con su \texttt{elo\_\allowbreak{}minimo} y su \texttt{elo\_\allowbreak{}descenso}, para marcar el umbral en la gráfica.
       \item El Servidor de partidas recupera, de las \textit{Participacion} en partidas clasificatorias finalizadas del modo clásico 9×9, el \texttt{elo\_\allowbreak{}final} y la \texttt{fecha\_\allowbreak{}fin} de la \textit{Partida}, ordenados por fecha, junto con los \textit{HistorialDivision} del mismo modo (\mbox{RN-04}).
     \end{cuenum}} \\
@@ -69,13 +69,6 @@
       \item El jugador selecciona ``editar''.
       \item El flujo continúa en el \mbox{CU-07} Editar el perfil y las preferencias.
       \item Fin del caso de uso.
-    \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-07}: El jugador tiene una partida pendiente de cierre}\par
-    \begin{cuenum}[start=1]
-      \item El Servidor de partidas detecta una \textit{Partida} del jugador en \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE} (\mbox{RN-11} del \mbox{CU-18}).
-      \item El Servidor de partidas responde con los datos actuales y una marca de estadísticas en proceso de actualización.
-      \item El SJM muestra el perfil con un aviso discreto de que la última partida todavía no se refleja.
-      \item El flujo continúa en el paso 11 del FN.
     \end{cuenum}} \\ \hline
   \textbf{Excepciones} & \cuCelda{\textbf{\mbox{EX-01}: Fallo al consultar la base de datos}\par
     \begin{cuenum}[start=1]

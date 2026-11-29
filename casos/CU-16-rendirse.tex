@@ -66,9 +66,9 @@
     \end{cuenum}} \\ \hline
   \textbf{Excepciones} & \cuCelda{\textbf{\mbox{EX-01}: Fallo al cerrar la partida}\par
     \begin{cuenum}[start=1]
-      \item El \mbox{CU-18} no logra cerrar la partida y la deja \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE} conforme a su \mbox{EX-01}.
-      \item La rendición queda registrada como la causa del término y se aplicará al reintentar el cierre.
-      \item El SJM muestra que el resultado se está procesando.
+      \item El \mbox{CU-18} no logra cerrar la partida y reintenta el cierre conforme a su \mbox{EX-01}.
+      \item La rendición es la causa del término en el resultado que el Servidor de partidas conserva para reintentar el cierre.
+      \item El SJM avisa que no se pudo cerrar la partida.
       \item Fin del caso de uso.
     \end{cuenum}} \\
    & \cuCelda{\textbf{\mbox{EX-02}: Se agota el tiempo de espera de la respuesta}\par
