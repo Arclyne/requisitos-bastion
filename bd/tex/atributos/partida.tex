@@ -11,7 +11,7 @@ Partida
 \texttt{id\_\allowbreak{}partida} & \texttt{INT}, identidad & No & PK & Identificador de la partida. \\ \hline
 \texttt{id\_\allowbreak{}modo} & \texttt{TINYINT} & No & FK & Modo; de él salen tablero, plazas y muros, que no se repiten aquí. \\ \hline
 \texttt{tipo} & \texttt{VARCHAR(15)} & No &  & \texttt{CLASIFICATORIA} o \texttt{PRIVADA}; la fase posterior añade \texttt{IA} (\mbox{DES-09}). \\ \hline
-\texttt{estado} & \texttt{VARCHAR(20)} & No &  & \texttt{EN\_\allowbreak{}CURSO}, \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE} o \texttt{FINALIZADA} (\mbox{CU-18} \mbox{RN-11}). Por omisión, \texttt{EN\_\allowbreak{}CURSO}. \\ \hline
+\texttt{estado} & \texttt{VARCHAR(20)} & No &  & \texttt{EN\_\allowbreak{}CURSO} o \texttt{FINALIZADA}; un cierre que falla se reintenta en memoria sin cambiar el estado (\mbox{CU-18} \mbox{RN-11}). Por omisión, \texttt{EN\_\allowbreak{}CURSO}. \\ \hline
 \texttt{minutos\_\allowbreak{}reloj} & \texttt{TINYINT} & No &  & 3, 5 o 10. En la fase posterior admite nulo para la IA sin reloj (\mbox{DES-09} \mbox{RN-06}). \\ \hline
 \texttt{fecha\_\allowbreak{}inicio} & \texttt{DATETIME2(0)} & No &  & Inicio. La duración se calcula y no se guarda (\mbox{CU-26} \mbox{RN-02}). Por omisión, la fecha actual. \\ \hline
 \texttt{fecha\_\allowbreak{}fin} & \texttt{DATETIME2(0)} & Sí &  & Cierre de la partida. \\ \hline

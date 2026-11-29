@@ -119,6 +119,21 @@ Se tomaron cuando el cliente pidió reducir el número de casos de uso (sección
 \end{longtable}
 \end{center}
 
+\flujoTitulo{\mbox{D-30}. Decisión de la construcción}
+Se tomó al construir el cierre de la partida (\mbox{CU-18}). Sustituye a lo que el caso decía antes sobre la partida pendiente de cierre.
+
+\begin{center}\small
+\begin{longtable}{|L{0.082\textwidth}|L{0.818\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Decisión} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Decisión} \\ \hline
+\endhead
+\mbox{D-30} & \textbf{Un cierre que falla se reintenta en memoria.} La \textit{Partida} solo tiene dos estados, \texttt{EN\_\allowbreak{}CURSO} y \texttt{FINALIZADA}; desaparece \texttt{PENDIENTE\_\allowbreak{}DE\_\allowbreak{}CIERRE}. Si el cierre no se puede guardar, el Servidor de partidas conserva el resultado en memoria y lo reintenta con una espera que crece entre intentos, sin importar si falló la conexión, un dato o el propio programa: en los dos últimos casos alguien tiene que corregirlo de todos modos, y los jugadores quedan bloqueados igual hasta entonces (\mbox{RN-07} del \mbox{CU-18}). Si el servidor se reinicia antes de lograrlo, el resultado se pierde y la partida, que sigue en curso, se retoma (\mbox{CU-19}). Cambian el \mbox{EX-01}, la \mbox{RN-11} y la \mbox{POST-06} del \mbox{CU-18}, las excepciones del \mbox{CU-15} y del \mbox{CU-16}, el \mbox{CU-26}, que pierde su antiguo \mbox{FA-04}, los deseables \mbox{DES-08} y \mbox{DES-12}, y las restricciones \texttt{CK\_\allowbreak{}Partida\_\allowbreak{}estado} y \texttt{CK\_\allowbreak{}Partida\_\allowbreak{}cierre}. \\ \hline
+\end{longtable}
+\end{center}
+
 \subsection*{Prototipos y casos de uso}
 \addcontentsline{toc}{subsection}{Prototipos y casos de uso}
 De las 125 pantallas del prototipo de interfaz, 57 ilustran una funcionalidad y 68 se descartaron. La lista completa, con el motivo de cada descarte y la pantalla que la sustituye, está en la sección \textit{Trazabilidad de prototipos} del análisis de funcionalidades CRUD. En resumen: las variantes de disposición de una misma pantalla, las iteraciones anteriores del HUD de partida, los catálogos de mensajes de error, los estados vacíos y de carga, y los ajustes que se guardan solo en el cliente no generan caso de uso ni funcionalidad. La segunda versión de las pantallas del núcleo, corregida conforme a los casos de uso y a la priorización, está en \texttt{Prototipos/corregidos} y se describe en la subsección \textit{Prototipos corregidos}.
