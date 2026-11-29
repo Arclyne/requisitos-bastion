@@ -102,14 +102,14 @@
       \item El SJM muestra la \texttt{GUI\_\allowbreak{}MessageWarning} con los campos rechazados y los resalta en el formulario.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-08}: El nickname contiene lenguaje inapropiado}\par
+   & \cuCelda{\textbf{\mbox{FA-08}: El nombre de usuario contiene lenguaje inapropiado}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas responde con \texttt{REGISTER\_\allowbreak{}FAILED} y el motivo \texttt{NICKNAME\_\allowbreak{}NO\_\allowbreak{}PERMITIDO}, sin indicar qué término activó el filtro, para no ir revelando el contenido del catálogo a base de intentos.
       \item El Servidor de partidas registra el intento en la \textit{BitacoraAcceso} con el resultado \texttt{REGISTRO\_\allowbreak{}RECHAZADO}.
       \item El SJM muestra la \texttt{GUI\_\allowbreak{}MessageWarning} indicando que ese \texttt{nickname} no puede usarse y que elija otro, y limpia el campo.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-09}: El nickname ya está en uso}\par
+   & \cuCelda{\textbf{\mbox{FA-09}: El nombre de usuario ya está en uso}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas arma hasta tres sugerencias de \texttt{nickname} disponibles a partir del capturado.
       \item El Servidor de partidas registra el intento en la \textit{BitacoraAcceso} con el resultado \texttt{REGISTRO\_\allowbreak{}RECHAZADO}.
@@ -252,7 +252,7 @@
       \item \textbf{\mbox{RN-15}} El tiempo transcurrido entre el paso 2 y el paso 25 del FN debe ser menor a un segundo, sin contar el envío del correo, que ocurre fuera de la transacción.
       \item \textbf{\mbox{RN-16}} El registro solo pide los datos que algún flujo usa: no se piden apellidos ni región (\mbox{D-06}).
     \end{cureglas}} \\ \hline
-  \textbf{Trazabilidad} & \cuCelda{Restricciones \mbox{CON-01} (C\#), \mbox{CON-02} y \mbox{CON-03} (TCP sin WebSockets), \mbox{CON-04} (SQL Server), \mbox{CON-05} (Unicode), \mbox{CON-07} (respuesta menor a un segundo), \mbox{CON-09} (filtro de palabras, aquí aplicado al nickname), \mbox{CON-11} (cambio de idioma) y \mbox{CON-12} (comprensible a los ocho años). Concerns \mbox{CRN-05} (datos mínimos), \mbox{CRN-15} y \mbox{CRN-16} (localización), \mbox{CRN-21} (fallos de terceros) y \mbox{CRN-23} (cliente modificado). Características de calidad \mbox{QA-01}, \mbox{QA-02}, \mbox{QA-03}, \mbox{QA-04}, \mbox{QA-06}, \mbox{QA-08} y \mbox{QA-09}. Preguntas abiertas \mbox{Q-04} y \mbox{Q-05}, resueltas para este caso como se indica en las observaciones.} \\ \hline
+  \textbf{Trazabilidad} & \cuCelda{Restricciones \mbox{CON-01} (C\#), \mbox{CON-02} y \mbox{CON-03} (TCP sin WebSockets), \mbox{CON-04} (SQL Server), \mbox{CON-05} (Unicode), \mbox{CON-07} (respuesta menor a un segundo), \mbox{CON-09} (filtro de palabras, aquí aplicado al nombre de usuario), \mbox{CON-11} (cambio de idioma) y \mbox{CON-12} (comprensible a los ocho años). Concerns \mbox{CRN-05} (datos mínimos), \mbox{CRN-15} y \mbox{CRN-16} (localización), \mbox{CRN-21} (fallos de terceros) y \mbox{CRN-23} (cliente modificado). Características de calidad \mbox{QA-01}, \mbox{QA-02}, \mbox{QA-03}, \mbox{QA-04}, \mbox{QA-06}, \mbox{QA-08} y \mbox{QA-09}. Preguntas abiertas \mbox{Q-04} y \mbox{Q-05}, resueltas para este caso como se indica en las observaciones.} \\ \hline
   \textbf{Observación} & \cuCelda{\textit{Sobre el trato por edad (\mbox{Q-05}).}\par
     El registro solo comprueba el mínimo de ocho años; todas las cuentas nacen iguales. Es la decisión más barata de construir y la que menos datos de menores recolecta, pero deja sin cubrir el \mbox{CRN-04}, que es el motivo por el que un padre puede vetar el uso del juego. La protección del menor recae entonces por completo en el filtro de palabras del servidor exigido por \mbox{CON-09}, que se especifica en el \mbox{CU-20}. Si más adelante se decide desactivar el chat a los menores o exigir consentimiento del tutor, este caso de uso y el esquema de \textit{Usuario} tendrán que modificarse: haría falta al menos un indicador de chat habilitado y, en el segundo supuesto, una tabla de consentimientos y un flujo alterno completo.} \\ \hline
   \textbf{Observación} & \cuCelda{\textit{Sobre el correo en uso (\mbox{FA-10}).}\par
@@ -266,7 +266,7 @@
   \textbf{Datos que toca} & \cuCelda{\begin{cudatos}
       \item \textbf{\textit{Usuario}:} lee \texttt{nickname} y \texttt{correo} de las demás cuentas \textit{(pasos 11, 12)}
       \item \textbf{\textit{Usuario}:} crea con \texttt{tipo\_\allowbreak{}cuenta}, \texttt{estado\_\allowbreak{}cuenta}, \texttt{nickname}, \texttt{correo}, \texttt{contrasena\_\allowbreak{}hash}, \texttt{contrasena\_\allowbreak{}sal}, \texttt{fecha\_\allowbreak{}nacimiento}, \texttt{idioma\_\allowbreak{}preferido}, \texttt{codigo\_\allowbreak{}amigo}, \texttt{rol}, \texttt{fecha\_\allowbreak{}registro}; escribe \texttt{fecha\_\allowbreak{}ultimo\_\allowbreak{}envio\_\allowbreak{}verificacion} \textit{(pasos 16, 22, \mbox{FA-13})}
-      \item \textbf{\textit{PalabraProhibida}:} lee el catálogo con ámbito de nickname \textit{(paso 10)}
+      \item \textbf{\textit{PalabraProhibida}:} lee el catálogo con ámbito de nombre de usuario \textit{(paso 10)}
       \item \textbf{\textit{Modo}:} lee los activos \textit{(paso 17)}
       \item \textbf{\textit{EstadisticaModo}:} crea una por modo \textit{(paso 17)}
     \end{cudatos}} \\

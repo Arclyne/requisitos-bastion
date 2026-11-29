@@ -359,7 +359,7 @@ La cuenta es el objeto de información central: casi todas las demás estructura
 \par\medskip
 \end{center}
 
-%--- F-08 Cambiar nickname
+%--- F-08 Cambiar nombre de usuario
 \begin{prototipocrud}{F-08}{Cambiar nickname}
   \crudFila{Operación}{Actualización (U)}
   \crudFila{Caso de uso}{\mbox{DES-06} (requisito deseable)}
@@ -563,7 +563,7 @@ La cuenta es el objeto de información central: casi todas las demás estructura
     \item No puede darse de baja una cuenta con partida en curso ni una de administración (\mbox{DES-05} \mbox{RN-04}, \mbox{RN-06}).
     \item Partidas, jugadas, mensajes, reportes y sanciones se conservan (\mbox{DES-05} \mbox{RN-05}).
   \end{crudlista}}
-  \crudFila{Resultado esperado}{La cuenta queda \texttt{ELIMINADA} y anonimizada, sin sesiones abiertas y fuera del ranking; su nickname y su correo quedan libres.}
+  \crudFila{Resultado esperado}{La cuenta queda \texttt{ELIMINADA} y anonimizada, sin sesiones abiertas y fuera del ranking; su nombre de usuario y su correo quedan libres.}
 \end{prototipocrud}
 \par\nopagebreak\smallskip
 \begin{center}
@@ -2385,7 +2385,7 @@ De las 125 pantallas del prototipo de interfaz se seleccionaron 57 y se descarta
 9a & Recuperar contraseña · pedir el correo & \mbox{F-09} Recuperar contraseña (deseable) \\ \hline
 9b & Recuperar contraseña · nueva contraseña & \mbox{F-09} Recuperar contraseña (deseable) \\ \hline
 9c & Editar perfil · foto, nombre y título & \mbox{F-07} Editar perfil \\ \hline
-9d & Cambio de nombre · confirmación & \mbox{F-08} Cambiar nickname (deseable) \\ \hline
+9d & Cambio de nombre · confirmación & \mbox{F-08} Cambiar nombre de usuario (deseable) \\ \hline
 9e & Invitado · vincular cuenta & \mbox{F-03} Vincular cuenta de invitado (deseable) \\ \hline
 9f & Ajustes de cuenta · sesión y baja & \mbox{F-10} Cambiar contraseña o segundo factor \\ \hline
 9g & Borrar cuenta · confirmación en dos pasos & \mbox{F-12} Eliminar cuenta (deseable) \\ \hline
@@ -2857,7 +2857,7 @@ Al revisar las pantallas se encontraron diferencias con lo especificado en los c
 \endhead
 6c & La pantalla de inicio no tiene campos de identificador ni contraseña, y no hay prototipo del formulario de registro. & \mbox{CU-01}, \mbox{CU-02} \\ \hline
 6d & Pide el nombre en la primera vez. Los casos lo piden en el registro y la primera vez solo elige peón e icono (\mbox{D-13}). & \mbox{DES-03} \\ \hline
-9e & La vinculación solo pide correo y contraseña. El caso pide además el nickname definitivo y la fecha de nacimiento. & \mbox{DES-02} \\ \hline
+9e & La vinculación solo pide correo y contraseña. El caso pide además el nombre de usuario definitivo y la fecha de nacimiento. & \mbox{DES-02} \\ \hline
 9f & Incluye ``descargar mis datos'', retirado del alcance. & \mbox{DES-05} \\ \hline
 7e & El nombre admite de 3 a 16 caracteres y el bloqueo por intentos es de 60 segundos. Los casos fijan de 3 a 30 caracteres y un bloqueo escalonado de 5, 30 y 60 minutos. & \mbox{CU-01}, \mbox{CU-02} \\ \hline
 7d & El código de sala tiene la forma K4M-93. El caso fija seis caracteres alfanuméricos. & \mbox{CU-11} \\ \hline

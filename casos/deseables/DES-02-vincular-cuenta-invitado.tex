@@ -91,14 +91,14 @@
       \item El SJM muestra la \texttt{GUI\_\allowbreak{}MessageWarning} con los campos rechazados y los resalta.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-08}: El nickname contiene lenguaje inapropiado}\par
+   & \cuCelda{\textbf{\mbox{FA-08}: El nombre de usuario contiene lenguaje inapropiado}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas responde con \texttt{LINK\_\allowbreak{}ACCOUNT\_\allowbreak{}FAILED} y el motivo \texttt{NICKNAME\_\allowbreak{}NO\_\allowbreak{}PERMITIDO}, sin indicar qué término activó el filtro, para no ir revelando el catálogo a base de intentos.
       \item El Servidor de partidas registra el rechazo en la bitácora del servidor.
       \item El SJM muestra la \texttt{GUI\_\allowbreak{}MessageWarning} indicando que ese \texttt{nickname} no puede usarse y limpia el campo.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-09}: El nickname ya está en uso}\par
+   & \cuCelda{\textbf{\mbox{FA-09}: El nombre de usuario ya está en uso}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas arma hasta tres sugerencias de \texttt{nickname} disponibles a partir del capturado.
       \item El Servidor de partidas responde con \texttt{LINK\_\allowbreak{}ACCOUNT\_\allowbreak{}FAILED}, el motivo \texttt{NICKNAME\_\allowbreak{}EN\_\allowbreak{}USO} y las sugerencias.
@@ -200,7 +200,7 @@
       \item \textbf{\textit{Sesion}:} cierra con \texttt{motivo\_\allowbreak{}cierre} \textit{(paso 23)}
       \item \textbf{\textit{Usuario}:} lee \texttt{nickname} y \texttt{correo} de otros, para comprobar unicidad \textit{(pasos 11, 12)}
       \item \textbf{\textit{Usuario}:} actualiza \texttt{tipo\_\allowbreak{}cuenta}, \texttt{estado\_\allowbreak{}cuenta}, \texttt{nickname}, \texttt{correo}, \texttt{contrasena\_\allowbreak{}hash}, \texttt{contrasena\_\allowbreak{}sal}, \texttt{fecha\_\allowbreak{}nacimiento}, \texttt{fecha\_\allowbreak{}ultimo\_\allowbreak{}envio\_\allowbreak{}verificacion} \textit{(pasos 16, 21)}
-      \item \textbf{\textit{PalabraProhibida}:} lee el catálogo con ámbito de nickname \textit{(paso 10)}
+      \item \textbf{\textit{PalabraProhibida}:} lee el catálogo con ámbito de nombre de usuario \textit{(paso 10)}
       \item \textbf{\textit{Usuario}:} escribe \texttt{version\_\allowbreak{}terminos}, \texttt{idioma\_\allowbreak{}terminos} y \texttt{fecha\_\allowbreak{}aceptacion\_\allowbreak{}terminos} \textit{(paso 17, \mbox{D-23})}
       \item \textbf{\textit{CodigoVerificacion}:} crea \textit{(paso 18)}
       \item \textbf{\textit{BitacoraAcceso}:} inserta \textit{(paso 22)}

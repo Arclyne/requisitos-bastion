@@ -13,7 +13,7 @@ Unos datos de prueba solo sirven si la base también rechaza los que no debería
 La base rechazó las \dnNumPruebasRechazadas{} operaciones, y cada una con la restricción que corresponde a su regla. El error 547 es el de una restricción \at{CHECK} o de una llave foránea; el 2627, el de una restricción \at{UNIQUE}; el 2601, el de un índice único filtrado, y el 229, el de un permiso denegado. Tres resultados merecen un comentario:
 
 \begin{reglas}
-  \item \textbf{Prueba 2.} \at{LUIS\_QUÓ} se considera el mismo nickname que \at{luis\_quo}, porque la columna compara sin distinguir mayúsculas ni acentos (\mbox{CU-02} \mbox{RN-01}).
+  \item \textbf{Prueba 2.} \at{LUIS\_QUÓ} se considera el mismo nombre de usuario que \at{luis\_quo}, porque la columna compara sin distinguir mayúsculas ni acentos (\mbox{CU-02} \mbox{RN-01}).
   \item \textbf{Pruebas 6 y 7.} Las dos las rechazan las llaves foráneas compuestas de \textit{Equipamiento}: la primera, porque pedro no posee el objeto; la segunda, porque el objeto es un muro y la ranura es la del peón.
   \item \textbf{Prueba 13.} El usuario de conexión del servidor no puede borrar, ni siquiera un silencio, que es de las pocas filas que los casos de uso eliminan: para eso tiene los procedimientos almacenados.
 \end{reglas}

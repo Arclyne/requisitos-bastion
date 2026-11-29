@@ -29,7 +29,7 @@
    & \cuCelda{\begin{cuenum}[start=9]
       \item El Servidor de partidas verifica que el \textit{Usuario} no tenga ningún \textit{HistorialNickname}, es decir, que no haya gastado su cambio (\mbox{RN-01}). \textit{(Ver \mbox{FA-06})}
       \item El Servidor de partidas vuelve a aplicar las validaciones de los pasos 3 y 4 (\mbox{RN-08}). \textit{(Ver \mbox{FA-07})}
-      \item El Servidor de partidas verifica que el \texttt{nickname} no contenga términos del catálogo de \textit{PalabraProhibida} con ámbito de nickname. \textit{(Ver \mbox{FA-08})}
+      \item El Servidor de partidas verifica que el \texttt{nickname} no contenga términos del catálogo de \textit{PalabraProhibida} con ámbito de nombre de usuario. \textit{(Ver \mbox{FA-08})}
       \item El Servidor de partidas verifica que el \texttt{nickname} no esté en uso por otro \textit{Usuario}, comparando sin distinguir mayúsculas ni acentos (\mbox{RN-02}). \textit{(Ver \mbox{FA-09})}
       \item El Servidor de partidas inicia una transacción sobre la Base de datos.
       \item El Servidor de partidas crea el registro de \textit{HistorialNickname} con el \texttt{nickname} anterior y la fecha del cambio (\mbox{RN-03}); el nuevo queda en el \textit{Usuario}. \textit{(Ver \mbox{EX-01})}
@@ -46,12 +46,12 @@
       \item El SJM no habilita el campo y muestra, junto al \texttt{nickname}, la fecha en que se cambió, leída del \textit{HistorialNickname}.
       \item Fin del caso de uso.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-02}: El nickname no cumple el formato}\par
+   & \cuCelda{\textbf{\mbox{FA-02}: El nombre de usuario no cumple el formato}\par
     \begin{cuenum}[start=1]
       \item El SJM resalta el campo y escribe junto a él qué se espera: entre tres y treinta caracteres, sin espacios.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-03}: El nickname nuevo es igual al actual}\par
+   & \cuCelda{\textbf{\mbox{FA-03}: El nombre de usuario nuevo es igual al actual}\par
     \begin{cuenum}[start=1]
       \item El SJM escribe junto al campo que debe ser distinto, sin abrir ninguna ventana: gastar el cambio en el mismo nombre sería el peor resultado posible.
       \item El flujo continúa en el paso 2 del FN.
@@ -74,20 +74,20 @@
       \item El SJM muestra la \texttt{GUI\_\allowbreak{}MessageWarning} con la fecha y deshabilita la opción.
       \item Fin del caso de uso.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-07}: El servidor rechaza un nickname que el cliente había aceptado}\par
+   & \cuCelda{\textbf{\mbox{FA-07}: El servidor rechaza un nombre de usuario que el cliente había aceptado}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas registra la discrepancia en la bitácora del servidor con la \texttt{version\_\allowbreak{}cliente}.
       \item El Servidor de partidas responde con \texttt{CHANGE\_\allowbreak{}NICKNAME\_\allowbreak{}FAILED} y el motivo \texttt{DATOS\_\allowbreak{}INVALIDOS}, sin gastar el cambio.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-08}: El nickname contiene lenguaje inapropiado}\par
+   & \cuCelda{\textbf{\mbox{FA-08}: El nombre de usuario contiene lenguaje inapropiado}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas responde con \texttt{CHANGE\_\allowbreak{}NICKNAME\_\allowbreak{}FAILED} y el motivo \texttt{NICKNAME\_\allowbreak{}NO\_\allowbreak{}PERMITIDO}, sin indicar qué término activó el filtro y sin gastar el cambio.
       \item El Servidor de partidas registra el rechazo en la bitácora del servidor.
       \item El SJM muestra la \texttt{GUI\_\allowbreak{}MessageWarning} indicando que elija otro, y limpia el campo.
       \item El flujo continúa en el paso 2 del FN.
     \end{cuenum}} \\
-   & \cuCelda{\textbf{\mbox{FA-09}: El nickname ya está en uso}\par
+   & \cuCelda{\textbf{\mbox{FA-09}: El nombre de usuario ya está en uso}\par
     \begin{cuenum}[start=1]
       \item El Servidor de partidas arma hasta tres sugerencias disponibles a partir del capturado.
       \item El Servidor de partidas responde con \texttt{CHANGE\_\allowbreak{}NICKNAME\_\allowbreak{}FAILED}, el motivo \texttt{NICKNAME\_\allowbreak{}EN\_\allowbreak{}USO} y las sugerencias, sin gastar el cambio (\mbox{RN-05}).
@@ -147,7 +147,7 @@
       \item \textbf{\textit{HistorialNickname}:} crea \textit{(paso 14)}
       \item \textbf{\textit{Usuario}:} lee \texttt{nickname} de otros, para comprobar unicidad \textit{(paso 12)}
       \item \textbf{\textit{Usuario}:} escribe \texttt{nickname} \textit{(paso 15)}
-      \item \textbf{\textit{PalabraProhibida}:} lee el catálogo con ámbito de nickname \textit{(paso 11)}
+      \item \textbf{\textit{PalabraProhibida}:} lee el catálogo con ámbito de nombre de usuario \textit{(paso 11)}
     \end{cudatos}} \\ \hline
 \end{fichacu}
 \clearpage
